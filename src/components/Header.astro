@@ -25,6 +25,15 @@ import { SITE_TITLE, SITE_TITLE_MOBILE } from "../consts";
 			<HeaderLink href="/textbook">Textbook</HeaderLink>
 		</div>
 
+		<div class="search-widget" aria-label="Article search">
+			<pagefind-modal-trigger
+				class="search-trigger"
+				placeholder="Search archive"
+				hide-shortcut="false"
+				shortcut="mod+k"></pagefind-modal-trigger>
+			<pagefind-modal class="search-modal"></pagefind-modal>
+		</div>
+
 		<div class="theme-toggle">
 			<button id="theme-toggle" aria-label="Toggle dark mode">
 				<svg
@@ -95,6 +104,69 @@ import { SITE_TITLE, SITE_TITLE_MOBILE } from "../consts";
 		margin-left: auto; /* Changed from 2em to auto to center better */
 		margin-right: auto; /* Added to help with centering */
 		flex: 1; /* Added to allow the container to expand */
+	}
+
+	.search-widget {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-left: 0.5rem;
+		z-index: 30;
+	}
+
+	.search-trigger {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 10rem;
+		padding: 0.7rem 1rem;
+		border: 1px solid var(--border-color);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.6);
+		color: var(--text-color);
+		font: inherit;
+		font-size: 0.95rem;
+		font-weight: 600;
+		box-shadow: 0 1px 3px rgba(var(--gray), 0.15);
+		cursor: pointer;
+	}
+
+	.search-modal {
+		--pf-modal-max-width: 760px;
+		--pf-modal-max-height: min(78vh, 560px);
+		--pf-modal-top: 12vh;
+		--pf-background: #ffffff;
+		--pf-text: #111827;
+		--pf-text-secondary: #374151;
+		--pf-text-muted: #6b7280;
+		--pf-border: rgba(59, 130, 246, 0.7);
+		--pf-border-focus: #2563eb;
+		--pf-hover: rgba(148, 163, 184, 0.12);
+		--pf-mark: #111827;
+		--pf-skeleton: #f3f4f6;
+		--pf-skeleton-shine: #ffffff;
+		--pf-scroll-shadow: rgba(15, 23, 42, 0.08);
+		--pf-shadow-lg: 0 22px 60px rgba(15, 23, 42, 0.12);
+		--pf-modal-backdrop: rgba(15, 23, 42, 0.32);
+		--pf-input-height: 56px;
+		--pf-input-font-size: 1rem;
+		--pf-font: var(--font-body);
+		--pf-border-radius: 18px;
+	}
+
+	:global(.dark-mode) .search-trigger,
+	:global(.dark-mode) .search-modal {
+		--pf-background: rgba(45, 45, 45, 0.98);
+		--pf-text: #ffffff;
+		--pf-text-secondary: rgba(255, 255, 255, 0.8);
+		--pf-text-muted: rgba(255, 255, 255, 0.72);
+		--pf-hover: rgba(255, 255, 255, 0.08);
+		--pf-border: rgba(255, 255, 255, 0.18);
+		--pf-mark: #ffffff;
+		--pf-skeleton: rgba(255, 255, 255, 0.08);
+		--pf-skeleton-shine: rgba(255, 255, 255, 0.04);
+		--pf-modal-backdrop: rgba(2, 6, 23, 0.7);
 	}
 
 	nav a {
@@ -229,6 +301,24 @@ import { SITE_TITLE, SITE_TITLE_MOBILE } from "../consts";
 	}
 
 	@media (max-width: 720px) {
+		nav {
+			flex-wrap: wrap;
+			padding: 0.6rem 0 0.4rem;
+		}
+
+		.search-widget {
+			order: 3;
+			width: 100%;
+			margin: 0.35rem 0 0.25rem;
+		}
+
+		.search-trigger {
+			width: 100%;
+			min-width: 0;
+			padding: 0.8rem 1rem;
+			justify-content: flex-start;
+		}
+
 		.theme-toggle {
 			position: absolute;
 			top: 0.7em;
@@ -318,7 +408,6 @@ import { SITE_TITLE, SITE_TITLE_MOBILE } from "../consts";
 </style>
 
 <script>
-	// Add the existing theme script
 	import "../scripts/theme.js";
 	import "../scripts/mobile-menu.js";
 </script>

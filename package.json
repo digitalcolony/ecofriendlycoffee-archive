@@ -11,6 +11,7 @@
     "copy-images": "node scripts/copy-images.js",
     "fix-llms": "node scripts/fix-llms.js",
     "build": "npm run copy-images && astro build",
+    "postbuild": "npx pagefind --site dist --output-subdir pagefind",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -21,5 +22,8 @@
     "astro": "^7.2.9",
     "sharp": "^0.34.1",
     "terser": "^5.39.2"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0"
   }
 }
